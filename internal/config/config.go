@@ -66,7 +66,7 @@ func Load() Config {
 	// ==========================================
 
 	// 1. Headscale JSON Sink
-	if GetEnvBool("HEADSCALE_JSON_ENABLED", false) {
+	if GetEnvBool("HEADSCALE_JSON_ENABLED", false) || GetEnvBool("HEADNSCALE_JSON_ENABLED", false) {
 		cfg.Sink.Headscale = Headscale{
 			Enabled:          true,
 			ExtraRecordsFile: GetEnvRequired("HEADNSCALE_JSON_PATH"),
@@ -74,7 +74,7 @@ func Load() Config {
 	}
 
 	// 2. Hosts File Sink
-	if GetEnvBool("HEADSCALE_HOSTS_ENABLED", false) {
+	if GetEnvBool("HEADSCALE_HOSTS_ENABLED", false) || GetEnvBool("HEADNSCALE_HOSTS_ENABLED", false) {
 		localPort := GetEnvPort("HEADNSCALE_HOSTS_PORT", 80)
 
 		cfg.Sink.Hosts = Hosts{
